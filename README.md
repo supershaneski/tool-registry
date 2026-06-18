@@ -12,9 +12,18 @@ A minimal, zero-overhead alternative to the full **Model Context Protocol (MCP)*
 
 ## Motivation
 
-I created this package while learning about the **Model Context Protocol (MCP)**. After exploring numerous GitHub projects that use MCP, I found that many of them don’t actually require the full protocol. In many cases, the core requirement is simply registering tools and executing them in a structured way.
+I created this package while learning about the **Model Context Protocol (MCP)**. After exploring numerous GitHub projects that use MCP, I found that some of them don’t actually require the full protocol. In many cases, the core requirement is simply registering tools and executing them in a structured way.
 
 This package is not intended to replace MCP when its features are needed. Instead, it offers a lightweight alternative for projects that only need tool registration and execution, without the added complexity of servers, network communication, and protocol layers that often accompany MCP adoption for simple use cases.
+
+### Why This Instead of Full MCP?
+
+- **Much simpler** — No extra servers or protocol overhead
+- **Faster** — Direct in-process function calls
+- **Flexible** — Easy to use different toolsets per context
+- **Safer** — Runtime `allowed` checks prevent accidental/hallucinated tool calls
+
+Use full MCP when you need true distributed tool discovery across multiple applications.
 
 ## Features
 
@@ -61,6 +70,10 @@ const limitedTools = registry.getToolsForLLM({
 });
 ```
 
+## Examples
+
+For a complete example demonstrating actual LLM integration (e.g., Gemini SDK), check out the [examples/gemini-integration.js](./examples/gemini-integration.js) file.
+
 ## API
 
 ### `register(name, schema, handler)`
@@ -98,16 +111,8 @@ await registry.execute('get_weather', { city: 'Tokyo' }, {
 - `has(name)` → boolean
 - `list()` → string[] of tool names
 
-## Why This Instead of Full MCP?
-
-- **Much simpler** — No extra servers or protocol overhead
-- **Faster** — Direct in-process function calls
-- **Flexible** — Easy to use different toolsets per context
-- **Safer** — Runtime `allowed` checks prevent accidental/hallucinated tool calls
-
-Use full MCP when you need true distributed tool discovery across multiple applications.
-
 ## License
 
 MIT © supershaneski
+
 
