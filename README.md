@@ -10,6 +10,12 @@ A minimal, zero-overhead alternative to the full **Model Context Protocol (MCP)*
 
 **Model Context Protocol（MCP）** のミニマルな代替実装。サーバーやネットワーク通信、複雑なプロトコルを必要とせず、ツールの登録と実行だけをシンプルに提供します。
 
+## Motivation
+
+I created this package while learning about the **Model Context Protocol (MCP)**. After exploring numerous GitHub projects that use MCP, I found that many of them don’t actually require the full protocol. In many cases, the core requirement is simply registering tools and executing them in a structured way.
+
+This package is not intended to replace MCP when its features are needed. Instead, it offers a lightweight alternative for projects that only need tool registration and execution, without the added complexity of servers, network communication, and protocol layers that often accompany MCP adoption for simple use cases.
+
 ## Features
 
 - Simple register → execute workflow

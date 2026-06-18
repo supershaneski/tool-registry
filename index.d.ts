@@ -13,7 +13,7 @@ export default class ToolRegistry {
      * @param schema - Tool schema definition (must contain `name` field).
      * @param handler - Async or sync function that executes the tool.
      */
-    register(name: string, schema: object, handler: Function): void;
+    register(name: string, schema: { name: string; [key: string]: any }, handler: (args: any) => any): void;
 
     /**
      * Checks if a tool is registered.
