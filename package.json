@@ -1,0 +1,47 @@
+{
+  "name": "@supershaneski/tool-registry",
+  "version": "0.1.0",
+  "description": "Lightweight Tool Registry - Simple function calling without MCP overhead. A minimal, fast alternative to the full Model Context Protocol for LLM tool usage.",
+  "author": "supershaneski",
+  "license": "MIT",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.6"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "keywords": [
+    "tool-calling",
+    "llm",
+    "function-calling",
+    "gemini",
+    "openai",
+    "anthropic",
+    "agent",
+    "mcp",
+    "tool-registry",
+    "ai-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/supershaneski/tool-registry"
+  },
+  "bugs": {
+    "url": "https://github.com/supershaneski/tool-registry/issues"
+  },
+  "homepage": "https://github.com/supershaneski/tool-registry#readme"
+}
