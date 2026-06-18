@@ -1,6 +1,6 @@
 {
   "name": "@supershaneski/tool-registry",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lightweight Tool Registry - Simple function calling without MCP overhead. A minimal, fast alternative to the full Model Context Protocol for LLM tool usage.",
   "author": "supershaneski",
   "license": "MIT",
