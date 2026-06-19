@@ -68,7 +68,7 @@ async function run() {
   let messages = [{ role: 'user', parts: [{ text: prompt }] }];
 
   // Retrieve schemas formatted for the LLM
-  const toolSchemas = registry.getSchemas();
+  const toolSchemas = registry.getTools();
 
   console.log('Sending prompt to LLM...');
 
