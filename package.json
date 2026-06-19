@@ -1,6 +1,6 @@
 {
   "name": "@supershaneski/tool-registry",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Lightweight Tool Registry for LLM Function Calling.",
   "author": "supershaneski",
   "license": "MIT",
