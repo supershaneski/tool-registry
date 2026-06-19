@@ -72,12 +72,6 @@ describe('ToolRegistry', () => {
             });
             expect(schemas).toHaveLength(2);
         });
-
-        /*it('should return proper format for LLM', () => {
-            const result = registry.getToolsForLLM({ include: ['tool1'] });
-            expect(result).toHaveProperty('tools');
-            expect(result.tools).toHaveLength(1);
-        });*/
     });
 
     describe('execute', () => {
