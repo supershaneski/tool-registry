@@ -1,4 +1,4 @@
-# @supershaneski/tool-registry
+# tool-registry
 
 **Lightweight Tool Registry for LLM Function Calling**
 
