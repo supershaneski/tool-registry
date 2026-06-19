@@ -1,10 +1,12 @@
 import { GoogleGenAI } from '@google/genai'; // or your preferred LLM SDK
 import ToolRegistry from '../index.js';
+//import dotenv from 'dotenv' // if using .env file for the GEMINI_API_KEY
+//dotenv.config()
 
 // 1. Initialize the tool registry
 const registry = new ToolRegistry();
 
-// 2. Register a tool
+// 2. Register tools
 registry.register(
   'get_weather',
   {
@@ -21,6 +23,38 @@ registry.register(
   async ({ city }) => {
     // Replace with real API call
     return { temperature: '22°C', condition: 'Partly Cloudy' };
+  }
+);
+registry.register(
+  'get_events',
+  {
+    name: 'get_events',
+    description: 'Get the events happening in a city today',
+    parameters: {
+      type: 'object',
+      properties: {
+        city: { type: 'string', description: 'The name of the city' }
+      },
+      required: ['city']
+    }
+  },
+  async (args) => {
+    const events = [
+      {
+        name: 'Summer Festival',
+        place: 'City Park',
+        time: '10:00 to 21:00'
+      },
+      {
+        name: 'Jazz Night',
+        place: 'Clock Tower',
+        time: '18:30 to 20:00'
+      }
+    ]
+    return {
+      events: events,
+      city: args.city
+    }
   }
 );
 
@@ -42,7 +76,10 @@ async function run() {
     const response = await ai.models.generateContent({
       model: modelName,
       contents: messages,
-      config: { tools: [{ functionDeclarations: toolSchemas }] }
+      config: { 
+        thinkingConfig: { thinkingBudget: 0 },
+        tools: [{ functionDeclarations: toolSchemas }] 
+      }
     });
 
     // Append the assistant's response (including any text or function calls) to the history
