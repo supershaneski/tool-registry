@@ -32,12 +32,7 @@ export default class ToolRegistry {
      * @param options.include - Whitelist: only return these tools
      * @param options.exclude - Blacklist: exclude these tools
      */
-    getSchemas(options?: { include?: string | string[]; exclude?: string | string[] }): object[];
-
-    /**
-     * Convenience method for LLM tool calling.
-     */
-    getToolsForLLM(options?: { include?: string | string[]; exclude?: string | string[] }): { tools: object[] };
+    getTools(options?: { include?: string | string[]; exclude?: string | string[] }): object[];
 
     /**
      * Executes a registered tool with centralized error handling and optional access control.

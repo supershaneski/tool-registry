@@ -42,7 +42,7 @@ describe('ToolRegistry', () => {
         });
     });
 
-    describe('getSchemas & getToolsForLLM', () => {
+    describe('getTools', () => {
         beforeEach(() => {
             registry.register('tool1', { name: 'tool1', description: 'First' }, () => {});
             registry.register('tool2', { name: 'tool2', description: 'Second' }, () => {});
@@ -50,34 +50,34 @@ describe('ToolRegistry', () => {
         });
 
         it('should return all schemas by default', () => {
-            const schemas = registry.getSchemas();
+            const schemas = registry.getTools();
             expect(schemas).toHaveLength(3);
         });
 
         it('should filter with include', () => {
-            const schemas = registry.getSchemas({ include: ['tool1', 'tool2'] });
+            const schemas = registry.getTools({ include: ['tool1', 'tool2'] });
             expect(schemas).toHaveLength(2);
             expect(schemas.map(s => s.name)).toEqual(['tool1', 'tool2']);
         });
 
         it('should filter with exclude', () => {
-            const schemas = registry.getSchemas({ exclude: ['admin'] });
+            const schemas = registry.getTools({ exclude: ['admin'] });
             expect(schemas).toHaveLength(2);
         });
 
         it('should support both include and exclude', () => {
-            const schemas = registry.getSchemas({
+            const schemas = registry.getTools({
                 include: ['tool1', 'tool2', 'admin'],
                 exclude: ['admin']
             });
             expect(schemas).toHaveLength(2);
         });
 
-        it('should return proper format for LLM', () => {
+        /*it('should return proper format for LLM', () => {
             const result = registry.getToolsForLLM({ include: ['tool1'] });
             expect(result).toHaveProperty('tools');
             expect(result.tools).toHaveLength(1);
-        });
+        });*/
     });
 
     describe('execute', () => {

@@ -71,7 +71,7 @@ class ToolRegistry {
      * @param {string|string[]} [options.exclude] - Blacklist: exclude these tools
      * @returns {object[]} Array of tool schema definitions
      */
-    getSchemas(options = {}) {
+    getTools(options = {}) {
         let entries = Array.from(this.tools.values());
 
         const { include, exclude } = options;
@@ -87,18 +87,6 @@ class ToolRegistry {
         }
 
         return entries.map(t => t.schema);
-    }
-
-    /**
-     * Convenience method for LLM tool calling (Gemini, OpenAI, Anthropic, etc.).
-     *
-     * @param {object} [options] - Same filtering options as getSchemas()
-     * @returns {{ tools: object[] }}
-     */
-    getToolsForLLM(options = {}) {
-        return {
-            tools: this.getSchemas(options)
-        };
     }
 
     /**
