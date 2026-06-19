@@ -12,7 +12,7 @@ A minimal, zero-overhead alternative to the full **Model Context Protocol (MCP)*
 
 ## Motivation
 
-I created this package while learning about the **Model Context Protocol (MCP)**. After exploring numerous GitHub projects that use MCP, I found that some of them don’t actually require the full protocol. In many cases, the core requirement is simply registering tools and executing them in a structured way.
+I created this package while learning about the **Model Context Protocol (MCP)**. After exploring numerous projects that use MCP, I found that some of them don’t actually require the full protocol. In many cases, the core requirement is simply registering tools and executing them in a structured way.
 
 This package is not intended to replace MCP when its features are needed. Instead, it offers a lightweight alternative for projects that only need tool registration and execution, without the added complexity of servers, network communication, and protocol layers that often accompany MCP adoption for simple use cases.
 
@@ -21,7 +21,6 @@ This package is not intended to replace MCP when its features are needed. Instea
 - **Much simpler** — No extra servers or protocol overhead
 - **Faster** — Direct in-process function calls
 - **Flexible** — Easy to use different toolsets per context
-- **Safer** — Runtime `allowed` checks prevent accidental/hallucinated tool calls
 
 Use full MCP when you need true distributed tool discovery across multiple applications.
 
@@ -29,11 +28,9 @@ Use full MCP when you need true distributed tool discovery across multiple appli
 
 - Simple register → execute workflow
 - Built-in support for `include`/`exclude` tool filtering (great for context-aware agents)
-- Runtime access control (`allowed`) to prevent unauthorized tool execution
-- JSON-RPC style error handling
+- Runtime access control (`allowed`) to prevent unauthorized/hallucinated tool execution
 - Works with Gemini, OpenAI, Anthropic, and other LLM tool-calling APIs
 - Tiny footprint — no dependencies
-- Full TypeScript support
 
 ## Installation
 
@@ -68,11 +65,18 @@ const toolSchemas = registry.getTools();
 const limitedTools = registry.getTools({
   include: ['get_weather', 'search_web']
 });
+
+// Execute tool
+const toolCall = { name: 'get_weather', args: { city: 'Sapporo' } }; // from LLM
+const result = await registry.execute(toolCall.name, toolCall.args);
 ```
 
 ## Examples
 
 For a complete example demonstrating actual LLM integration (e.g., Gemini SDK), check out the [examples/gemini-integration.js](./examples/gemini-integration.js) file.
+
+> [!NOTE]
+> You will need actual Gemini API Key to run the example. [Create or view a Gemini API Key](https://aistudio.google.com/apikey).
 
 ## API
 
