@@ -29,6 +29,7 @@ Use full MCP when you need true distributed tool discovery across multiple appli
 - Simple register → execute workflow
 - Optional metadata (categories, tags) during registration for categorization
 - Custom querying capability with `findTools(predicate)`
+- Sandboxed tool execution by combining metadata queries with execution access control
 - Built-in support for `include`/`exclude` tool filtering (great for context-aware agents)
 - Runtime access control (`allowed`) to prevent unauthorized/hallucinated tool execution
 - Works with Gemini, OpenAI, Anthropic, and other LLM tool-calling APIs
@@ -129,6 +130,24 @@ const weatherTools = registry.findTools(t => t.metadata.category === 'weather');
 const mathTools = registry.findTools(t => t.metadata.tags?.includes('math'));
 ```
 
+#### Example: Context-Aware / Sandboxed Execution
+You can combine `findTools` and `execute({ allowed })` to create context-aware execution filters (e.g., dynamically sandbox a request to only run non-administrative tools):
+
+```js
+// Find all tools that do not require administrative privileges
+const safeTools = registry.findTools(t => t.metadata.role !== 'admin');
+const allowedNames = safeTools.map(t => t.name); // ['get_weather', 'search_web']
+
+// Safely execute tools based on LLM output
+const toolCall = { name: 'restart_server', args: {} };
+
+try {
+  await registry.execute(toolCall.name, toolCall.args, { allowed: allowedNames });
+} catch (error) {
+  console.error(error.message); // "Tool access denied: restart_server"
+}
+```
+
 ### Other Methods
 
 - `has(name)` → boolean
@@ -137,5 +156,3 @@ const mathTools = registry.findTools(t => t.metadata.tags?.includes('math'));
 ## License
 
 MIT © supershaneski
-
-
