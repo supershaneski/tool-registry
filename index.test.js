@@ -16,6 +16,20 @@ describe('ToolRegistry', () => {
             expect(() => registry.register('test_tool', schema, handler)).not.toThrow();
             expect(registry.has('test_tool')).toBe(true);
             expect(registry.list()).toContain('test_tool');
+
+            // Verify default metadata
+            const found = registry.findTools(t => t.name === 'test_tool');
+            expect(found[0].metadata).toEqual({});
+        });
+
+        it('should register a tool with metadata successfully', () => {
+            const schema = { name: 'meta_tool', description: 'With metadata' };
+            const handler = () => 'result';
+            const metadata = { category: 'test-category', tags: ['meta'] };
+
+            registry.register('meta_tool', schema, handler, metadata);
+            const found = registry.findTools(t => t.name === 'meta_tool');
+            expect(found[0].metadata).toEqual(metadata);
         });
 
         it('should throw on invalid registration', () => {
@@ -121,6 +135,39 @@ describe('ToolRegistry', () => {
                 message: 'Internal error',
                 data: 'Boom'
             });
+        });
+    });
+
+    describe('findTools', () => {
+        beforeEach(() => {
+            registry.register('weather_tool', { name: 'weather_tool' }, () => {}, { category: 'weather', tags: ['env', 'api'] });
+            registry.register('math_tool', { name: 'math_tool' }, () => {}, { category: 'math', tags: ['local', 'calculation'] });
+            registry.register('another_weather', { name: 'another_weather' }, () => {}, { category: 'weather', tags: ['local'] });
+            registry.register('no_meta_tool', { name: 'no_meta_tool' }, () => {});
+        });
+
+        it('should filter tools by category', () => {
+            const weatherTools = registry.findTools(t => t.metadata.category === 'weather');
+            expect(weatherTools).toHaveLength(2);
+            expect(weatherTools.map(t => t.name)).toContain('weather_tool');
+            expect(weatherTools.map(t => t.name)).toContain('another_weather');
+        });
+
+        it('should filter tools by tags', () => {
+            const localTools = registry.findTools(t => t.metadata.tags?.includes('local'));
+            expect(localTools).toHaveLength(2);
+            expect(localTools.map(t => t.name)).toContain('math_tool');
+            expect(localTools.map(t => t.name)).toContain('another_weather');
+        });
+
+        it('should match predicate for default empty metadata', () => {
+            const noMeta = registry.findTools(t => !t.metadata.category);
+            expect(noMeta).toHaveLength(1);
+            expect(noMeta[0].name).toBe('no_meta_tool');
+        });
+
+        it('should throw if predicate is not a function', () => {
+            expect(() => registry.findTools('not a function')).toThrow('Predicate must be a function');
         });
     });
 });

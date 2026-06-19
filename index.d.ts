@@ -12,8 +12,9 @@ export default class ToolRegistry {
      * @param name - Unique tool name.
      * @param schema - Tool schema definition (must contain `name` field).
      * @param handler - Async or sync function that executes the tool.
+     * @param metadata - Optional metadata associated with the tool.
      */
-    register(name: string, schema: { name: string; [key: string]: any }, handler: (args: any) => any): void;
+    register(name: string, schema: { name: string; [key: string]: any }, handler: (args: any) => any, metadata?: Record<string, any>): void;
 
     /**
      * Checks if a tool is registered.
@@ -33,6 +34,25 @@ export default class ToolRegistry {
      * @param options.exclude - Blacklist: exclude these tools
      */
     getTools(options?: { include?: string | string[]; exclude?: string | string[] }): object[];
+
+    /**
+     * Finds tools matching a predicate function.
+     *
+     * @param predicate - Function that receives a tool entry and returns a boolean.
+     */
+    findTools(
+        predicate: (tool: {
+            name: string;
+            schema: { name: string; [key: string]: any };
+            handler: (args: any) => any;
+            metadata: Record<string, any>;
+        }) => boolean
+    ): Array<{
+        name: string;
+        schema: { name: string; [key: string]: any };
+        handler: (args: any) => any;
+        metadata: Record<string, any>;
+    }>;
 
     /**
      * Executes a registered tool with centralized error handling and optional access control.

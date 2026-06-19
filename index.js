@@ -5,7 +5,6 @@
  *            Designed as a simple, zero-overhead alternative to full MCP layers.
  * @author supershaneski
  * @license MIT
- * @version 0.1.0
  * @since 2026-06-17
  */
 class ToolRegistry {
@@ -23,9 +22,10 @@ class ToolRegistry {
      * @param {string} name - Unique tool name.
      * @param {object} schema - Tool schema definition (must contain `name` field).
      * @param {Function} handler - Async or sync function that executes the tool.
+     * @param {object} [metadata={}] - Optional metadata associated with the tool.
      * @returns {void}
      */
-    register(name, schema, handler) {
+    register(name, schema, handler, metadata = {}) {
         if (typeof name !== 'string' || !name.trim()) {
             throw new Error('Tool name must be a non-empty string');
         }
@@ -43,7 +43,7 @@ class ToolRegistry {
             console.warn(`[ToolRegistry] Overwriting existing tool: ${name}`);
         }
 
-        this.tools.set(name, { schema, handler });
+        this.tools.set(name, { schema, handler, metadata: metadata || {} });
     }
 
     /**
@@ -90,6 +90,26 @@ class ToolRegistry {
     }
 
     /**
+     * Finds tools matching a predicate function.
+     *
+     * @param {Function} predicate - Function that receives a tool entry and returns a boolean.
+     * @returns {object[]} Array of matching tool entries `{ name, schema, handler, metadata }`
+     */
+    findTools(predicate) {
+        if (typeof predicate !== 'function') {
+            throw new Error('Predicate must be a function');
+        }
+        return Array.from(this.tools.entries())
+            .map(([name, entry]) => ({
+                name,
+                schema: entry.schema,
+                handler: entry.handler,
+                metadata: entry.metadata || {}
+            }))
+            .filter(predicate);
+    }
+
+    /**
      * Executes a registered tool with centralized error handling and optional access control.
      *
      * @param {string} name - Name of the tool to execute.
@@ -103,9 +123,9 @@ class ToolRegistry {
         const { allowed } = options;
 
         if (!this.tools.has(name)) {
-            throw { 
-                code: -32601, 
-                message: `Method not found: ${name}` 
+            throw {
+                code: -32601,
+                message: `Method not found: ${name}`
             };
         }
 
@@ -113,9 +133,9 @@ class ToolRegistry {
         if (allowed) {
             const allowedSet = new Set(Array.isArray(allowed) ? allowed : [allowed]);
             if (!allowedSet.has(name)) {
-                throw { 
-                    code: -32602, 
-                    message: `Tool access denied: ${name}` 
+                throw {
+                    code: -32602,
+                    message: `Tool access denied: ${name}`
                 };
             }
         }
@@ -127,10 +147,10 @@ class ToolRegistry {
             if (error?.code !== undefined && error?.message) {
                 throw error;
             }
-            throw { 
-                code: -32603, 
-                message: "Internal error", 
-                data: error?.message || String(error) 
+            throw {
+                code: -32603,
+                message: "Internal error",
+                data: error?.message || String(error)
             };
         }
     }

@@ -27,6 +27,8 @@ Use full MCP when you need true distributed tool discovery across multiple appli
 ## Features
 
 - Simple register → execute workflow
+- Optional metadata (categories, tags) during registration for categorization
+- Custom querying capability with `findTools(predicate)`
 - Built-in support for `include`/`exclude` tool filtering (great for context-aware agents)
 - Runtime access control (`allowed`) to prevent unauthorized/hallucinated tool execution
 - Works with Gemini, OpenAI, Anthropic, and other LLM tool-calling APIs
@@ -80,9 +82,18 @@ For a complete example demonstrating actual LLM integration (e.g., Gemini SDK), 
 
 ## API
 
-### `register(name, schema, handler)`
+### `register(name, schema, handler, metadata?)`
 
-Registers a new tool.
+Registers a new tool, optionally specifying a metadata object (e.g. for categories, tags, etc.).
+
+```js
+registry.register(
+  'get_weather',
+  weatherSchema,
+  weatherHandler,
+  { category: 'weather', tags: ['api', 'env'] }
+);
+```
 
 ### `getTools(options?)`
 
@@ -104,6 +115,18 @@ await registry.execute('get_weather', { city: 'Tokyo' });
 await registry.execute('get_weather', { city: 'Tokyo' }, {
   allowed: ['get_weather', 'search_web']
 });
+```
+
+### `findTools(predicate)`
+
+Finds registered tools matching a predicate function. Each tool entry passed to the predicate is of the form `{ name, schema, handler, metadata }`.
+
+```js
+// Find tools in the 'weather' category
+const weatherTools = registry.findTools(t => t.metadata.category === 'weather');
+
+// Find tools that have a specific tag
+const mathTools = registry.findTools(t => t.metadata.tags?.includes('math'));
 ```
 
 ### Other Methods
