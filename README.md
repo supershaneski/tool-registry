@@ -62,10 +62,10 @@ registry.register('get_weather', {
   return { temperature: 28, condition: 'sunny' };
 });
 
-// Get schemas for LLM
-const toolSchemas = registry.getToolsForLLM();
+// Get tool schemas for LLM
+const toolSchemas = registry.getTools();
 // or with filtering:
-const limitedTools = registry.getToolsForLLM({
+const limitedTools = registry.getTools({
   include: ['get_weather', 'search_web']
 });
 ```
@@ -80,18 +80,14 @@ For a complete example demonstrating actual LLM integration (e.g., Gemini SDK), 
 
 Registers a new tool.
 
-### `getSchemas(options?)`
+### `getTools(options?)`
 
 Returns tool schemas with optional filtering.
 
 ```js
-registry.getSchemas({ include: ['tool1', 'tool2'] });   // whitelist
-registry.getSchemas({ exclude: ['admin_tool'] });       // blacklist
+registry.getTools({ include: ['tool1', 'tool2'] });   // whitelist
+registry.getTools({ exclude: ['admin_tool'] });       // blacklist
 ```
-
-### `getToolsForLLM(options?)`
-
-Convenience method that returns `{ tools: [...] }` — ready to send to most LLM providers.
 
 ### `execute(name, args?, options?)`
 
